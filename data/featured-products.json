@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Cozy Autumn Jacket",
+    "price": "$79.99",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr7Cx-YVf_lwABURVwrBTf_fIRrwskkOAKmA&s",
+    "alt": "Cozy Autumn Jacket",
+    "scopes": []
+  },
+  {
+    "name": "Fresh Apples (1kg)",
+    "price": "$3.99",
+    "image": "https://images.pexels.com/photos/34600910/pexels-photo-34600910.jpeg",
+    "alt": "Fresh Apples",
+    "scopes": [],
+    "ecoFriendly": true
+  }
+]

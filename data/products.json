@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Clothes",
+    "category": "Clothes",
+    "image": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f",
+    "description": "Trendy clothes for all ages.",
+    "scopes": []
+  },
+  {
+    "name": "Shoes",
+    "category": "Shoes",
+    "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c",
+    "description": "Stylish and comfortable shoes.",
+    "scopes": []
+  },
+  {
+    "name": "Food",
+    "category": "Food",
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1974&auto=format&fit=crop",
+    "description": "Pantry staples and everyday essentials.",
+    "scopes": []
+  },
+  {
+    "name": "Fruits",
+    "category": "Fruits",
+    "image": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=1974&auto=format&fit=crop",
+    "description": "A wide variety of fresh, juicy fruits.",
+    "scopes": []
+  },
+  {
+    "name": "Veggies",
+    "category": "Veggies",
+    "image": "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?q=80&w=1974&auto=format&fit=crop",
+    "description": "Farm-fresh vegetables for healthy meals.",
+    "scopes": []
+  }
+]

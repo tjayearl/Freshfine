@@ -1,0 +1,395 @@
+/* 
+  Fresh & Fine Stylesheet
+  ---
+  1. General Styles & Variables
+  2. Header & Navigation
+  3. Homepage Sections
+  4. Reusable Components (Cards, Grids)
+  5. Footer
+  6. Responsive Media Queries
+*/
+
+/* 1. General Styles & Variables */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;700&display=swap');
+
+:root {
+    --deep-teal: #008080;
+    --soft-green: #6CC24A;
+    --warm-yellow: #FFD54F;
+    --off-white: #F9F9F9;
+    --charcoal-gray: #333333;
+    --pale-blue: #DCEFFF;
+
+    --font-heading: 'Poppins', sans-serif;
+    --font-subheading: 'Playfair Display', serif;
+    --font-body: 'Open Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--off-white);
+    color: var(--charcoal-gray);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 0;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--deep-teal);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* 2. Header & Navigation */
+.main-header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 1rem 0;
+    transition: box-shadow 0.3s ease;
+}
+
+.main-header.sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--deep-teal);
+}
+
+.brand-name-link { text-decoration: none; }
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--charcoal-gray);
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover { color: var(--deep-teal); }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-bar {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: var(--soft-green);
+    color: white;
+    font-size: 0.75rem;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-weight: bold;
+}
+
+/* 3. Homepage Sections */
+.hero {
+    background: url('https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2074&auto=format&fit=crop') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    z-index: 1;
+    background: rgba(51, 51, 51, 0.6);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.tagline {
+    font-family: var(--font-subheading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--off-white);
+}
+
+.seasonal-promo-banner {
+    background-color: var(--warm-yellow);
+    color: var(--charcoal-gray);
+    text-align: center;
+    padding: 2rem 0;
+    margin: 2rem 0;
+}
+
+.seasonal-promo-banner h3 {
+    font-family: var(--font-subheading);
+    color: var(--charcoal-gray);
+}
+
+.testimonials {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.testimonial-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    flex-basis: 45%;
+    border-left: 5px solid var(--pale-blue);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.testimonial-card cite {
+    font-weight: bold;
+    color: var(--deep-teal);
+}
+
+.social-proof {
+    text-align: center;
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-top: -1.5rem;
+    margin-bottom: 2rem;
+}
+.newsletter-signup {
+    background-color: var(--pale-blue);
+    padding: 3rem 0;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.newsletter-signup h3 {
+    font-family: var(--font-subheading);
+}
+
+.newsletter-form {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.newsletter-form input {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 300px;
+}
+
+.newsletter-form button {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--soft-green);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.newsletter-form button:hover { background-color: #5aa03d; }
+
+/* 4. Reusable Components (Cards, Grids) */
+.category-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.category-card, .product-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover, .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.category-card img, .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content, .product-info {
+    padding: 1.5rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.product-info h4 { font-family: var(--font-heading); }
+.price { font-weight: bold; color: var(--soft-green); }
+
+/* 5. Footer */
+.main-footer {
+    background-color: var(--charcoal-gray);
+    color: var(--off-white);
+    padding-top: 3rem;
+    margin-top: 2rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 3rem;
+}
+
+.footer-section h4 {
+    font-family: var(--font-subheading);
+    margin-bottom: 1rem;
+    color: var(--off-white);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 1rem 0;
+    border-top: 1px solid #444;
+}
+
+.social-icons-footer a {
+    color: var(--off-white);
+    margin-right: 1rem;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Eco Badge */
+.eco-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--soft-green);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 2;
+}
+
+/* Blog Section */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.blog-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card h4 {
+    font-family: var(--font-subheading);
+    font-size: 1.4rem;
+    color: var(--deep-teal);
+}
+
+.blog-card p {
+    flex-grow: 1;
+    margin: 1rem 0;
+}
+
+.read-more {
+    font-weight: bold;
+    color: var(--deep-teal);
+    text-decoration: none;
+}
+
+/* Instagram Feed */
+.instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.instagram-card {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    aspect-ratio: 1 / 1; /* Creates square images */
+}
+
+.instagram-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.instagram-card:hover img {
+    transform: scale(1.05);
+}
+}
