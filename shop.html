@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Fresh & Fine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header sticky">
+        <div class="header-content container">
+            <a href="index.html" class="brand-name-link"><h1 class="brand-name">Fresh & Fine</h1></a>
+            <nav class="main-nav" id="main-navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button id="hamburger-btn" class="hamburger-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="header-actions">
+                <input type="search" class="search-bar" placeholder="Search products...">
+                <a href="#" class="cart-icon" title="View Cart">🛒<span class="cart-count">0</span></a>
+                <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">☀️</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="shop-container container">
+            <h2 class="section-title">Our Products</h2>
+
+            <div class="shop-controls">
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="Fashion">Fashion</button>
+                    <button class="filter-btn" data-category="Fruits">Fruits</button>
+                    <button class="filter-btn" data-category="Vegetables">Vegetables</button>
+                    <button class="filter-btn" data-category="Dairy">Dairy</button>
+                </div>
+                <input type="search" id="shop-search" placeholder="Find an item...">
+                <select id="sort-options">
+                    <option value="popularity">Sort by Popularity</option>
+                    <option value="newest">Sort by Newest</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="shop-product-grid" class="product-grid">
+                <!-- Products will be loaded here by shop.js -->
+            </div>
+            <div class="pagination-controls">
+                <button id="load-more-btn" class="load-more-btn">Load More</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2024 Fresh & Fine. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal-btn">&times;</span>
+            <img id="modal-image" src="" alt="Product Image">
+            <h3 id="modal-title"></h3>
+            <p id="modal-description"></p>
+            <p id="modal-details"></p>
+            <button class="add-to-cart-btn modal-add-to-cart">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Add to Cart Notification -->
+    <div id="cart-notification" class="cart-notification">
+        Item added to cart!
+    </div>
+
+    <script src="shop.js"></script>
+</body>
+</html>

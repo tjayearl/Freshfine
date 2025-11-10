@@ -1,5 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    let allFeaturedProducts = [];
+    let cart = [];
+
+    const searchInput = document.querySelector('.search-bar');
+    const sortButtons = document.querySelectorAll('.sort-btn');
+
     const fetchData = async (url) => {
         try {
             const response = await fetch(url);
@@ -27,18 +33,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const loadFeaturedProducts = async () => {
         const products = await fetchData('data/featured-products.json');
+        allFeaturedProducts = products;
+        renderFeaturedProducts(allFeaturedProducts);
+    };
+
+    const renderFeaturedProducts = (products) => {
         const container = document.getElementById('featured-products-container');
         if (!container) return;
-        container.innerHTML = products.map(product => `
-            <div class="product-card">
+        if (products.length === 0) {
+            container.innerHTML = '<p>No products found.</p>';
+            return;
+        }
+        container.innerHTML = products.map((product, index) => `
+            <div class="product-card" data-product-id="${index}">
                 ${product.ecoFriendly ? '<span class="eco-badge">🌿 Eco-Friendly</span>' : ''}
                 <img src="${product.image}" alt="${product.alt}" loading="lazy">
                 <div class="product-info">
                     <h4>${product.name}</h4>
                     <p class="price">${product.price}</p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
                 </div>
             </div>
         `).join('');
+
+        // Add event listeners to the new buttons
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => button.addEventListener('click', handleAddToCart));
     };
 
     const loadSeasonalPromo = async () => {
@@ -103,5 +122,116 @@ document.addEventListener('DOMContentLoaded', () => {
         loadInstagramFeed();
     };
 
+    // --- Interactive Elements Logic ---
+
+    // 1. Live Search
+    searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredProducts = allFeaturedProducts.filter(product => 
+            product.name.toLowerCase().includes(searchTerm)
+        );
+        renderFeaturedProducts(filteredProducts);
+    });
+
+    // 2. Sorting
+    sortButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            const sortType = e.target.dataset.sort;
+            let sortedProducts = [...allFeaturedProducts];
+
+            if (sortType === 'name') {
+                sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sortType === 'price') {
+                sortedProducts.sort((a, b) => {
+                    const priceA = parseFloat(a.price.replace('$', ''));
+                    const priceB = parseFloat(b.price.replace('$', ''));
+                    return priceA - priceB;
+                });
+            }
+            renderFeaturedProducts(sortedProducts);
+        });
+    });
+
+    // 3. Add to Cart & Mini Cart
+    const miniCartPopup = document.getElementById('mini-cart-popup');
+    const miniCartItemsContainer = document.getElementById('mini-cart-items');
+    const cartIcon = document.querySelector('.cart-icon');
+    const cartCount = document.querySelector('.cart-count');
+    const closeMiniCartBtn = document.getElementById('close-mini-cart');
+
+    const handleAddToCart = (e) => {
+        const card = e.target.closest('.product-card');
+        const productId = parseInt(card.dataset.productId);
+        const product = allFeaturedProducts[productId];
+        
+        cart.push(product);
+        updateCart();
+        showMiniCart();
+    };
+
+    const updateCart = () => {
+        cartCount.textContent = cart.length;
+        if (cart.length === 0) {
+            miniCartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+        } else {
+            miniCartItemsContainer.innerHTML = cart.map(item => `
+                <div class="mini-cart-item">
+                    <img src="${item.image}" alt="${item.alt}">
+                    <div class="mini-cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${item.price}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+    };
+
+    const showMiniCart = () => miniCartPopup.classList.add('visible');
+    const hideMiniCart = () => miniCartPopup.classList.remove('visible');
+
+    cartIcon.addEventListener('click', (e) => {
+        e.preventDefault();
+        showMiniCart();
+    });
+    closeMiniCartBtn.addEventListener('click', hideMiniCart);
+
+    // 4. Dark/Light Mode Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const applyTheme = (theme) => {
+        if (theme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '🌙';
+        } else {
+            document.body.classList.remove('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+    };
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+        localStorage.setItem('theme', currentTheme);
+        applyTheme(currentTheme);
+    });
+
+    // Load saved theme or use system preference
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        applyTheme(savedTheme);
+    } else {
+        applyTheme(prefersDark.matches ? 'dark' : 'light');
+    }
+
     init();
+    updateCart(); // Initial cart update
+
+    // 5. Hamburger Menu
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mainNav = document.getElementById('main-navigation');
+
+    hamburgerBtn.addEventListener('click', () => {
+        mainNav.classList.toggle('visible');
+        hamburgerBtn.classList.toggle('active');
+    });
 });

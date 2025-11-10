@@ -1,0 +1,55 @@
+[
+  {
+    "id": 1,
+    "name": "Organic Avocado",
+    "category": "Fruits",
+    "price": 2.50,
+    "discountPrice": 1.99,
+    "image": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?q=80&w=1975&auto=format&fit=crop",
+    "description": "Creamy and delicious Hass avocados, perfect for toast or guacamole. Grown without synthetic pesticides.",
+    "stock": "In Stock",
+    "rating": 4.5,
+    "popularity": 88,
+    "newArrival": true,
+    "details": ["100% Organic Avocado"]
+  },
+  {
+    "id": 2,
+    "name": "Classic Denim Jacket",
+    "category": "Fashion",
+    "price": 59.99,
+    "image": "https://images.unsplash.com/photo-1543072214-4cf2c5b01a69?q=80&w=1974&auto=format&fit=crop",
+    "description": "A timeless wardrobe staple. This denim jacket is made from durable, high-quality cotton.",
+    "stock": "In Stock",
+    "rating": 5,
+    "popularity": 95,
+    "newArrival": true,
+    "details": ["100% Cotton", "Machine Washable"]
+  },
+  {
+    "id": 3,
+    "name": "Fresh Carrots (Bunch)",
+    "category": "Vegetables",
+    "price": 2.99,
+    "image": "https://images.unsplash.com/photo-1590868309235-ea34bed7bd7f?q=80&w=1964&auto=format&fit=crop",
+    "description": "Sweet and crunchy carrots, locally sourced and full of vitamins.",
+    "stock": "Low Stock",
+    "rating": 4,
+    "popularity": 75,
+    "newArrival": false,
+    "details": ["Locally Sourced Carrots"]
+  },
+  {
+    "id": 4,
+    "name": "Artisanal Sourdough",
+    "category": "Dairy",
+    "price": 5.50,
+    "image": "https://images.unsplash.com/photo-1533087353925-b4f624504347?q=80&w=1974&auto=format&fit=crop",
+    "description": "A delicious, crusty loaf of sourdough bread, baked fresh daily.",
+    "stock": "In Stock",
+    "rating": 4.5,
+    "popularity": 82,
+    "newArrival": false,
+    "details": ["Flour", "Water", "Salt", "Sourdough Starter"]
+  }
+]

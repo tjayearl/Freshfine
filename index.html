@@ -11,7 +11,7 @@
     <header class="main-header sticky">
         <div class="header-content container">
             <a href="index.html" class="brand-name-link"><h1 class="brand-name">Fresh & Fine</h1></a>
-            <nav class="main-nav">
+            <nav class="main-nav" id="main-navigation">
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="shop.html">Shop</a></li>
@@ -19,9 +19,13 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+            <button id="hamburger-btn" class="hamburger-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
             <div class="header-actions">
                 <input type="search" class="search-bar" placeholder="Search products...">
                 <a href="#" class="cart-icon" title="View Cart">🛒<span class="cart-count">0</span></a>
+                <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">☀️</button>
             </div>
         </div>
     </header>
@@ -45,6 +49,11 @@
         <!-- 3. Featured Products Section -->
         <section class="container">
             <h2 class="section-title">Featured Products</h2>
+            <div class="filter-controls">
+                <span>Sort by:</span>
+                <button class="sort-btn" data-sort="name">Name (A-Z)</button>
+                <button class="sort-btn" data-sort="price">Price (Low-High)</button>
+            </div>
             <div id="featured-products-container" class="product-grid">
                 <!-- Featured products will be loaded here by JavaScript -->
             </div>
@@ -116,6 +125,16 @@
             <p>&copy; 2024 Fresh & Fine. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Mini Cart Popup -->
+    <div id="mini-cart-popup" class="mini-cart-popup">
+        <div class="mini-cart-header">
+            <h3>My Cart</h3>
+            <button id="close-mini-cart" class="close-btn">&times;</button>
+        </div>
+        <div id="mini-cart-items" class="mini-cart-items"></div>
+        <a href="checkout.html" class="btn-checkout">Go to Checkout</a>
+    </div>
 
     <script src="script.js"></script>
 </body>
